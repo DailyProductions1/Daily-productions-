@@ -1,0 +1,1129 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Daily Productions — Admin</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Daily Productions">
+<meta name="theme-color" content="#0c0c0c">
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Crect width='120' height='120' rx='26' fill='%230c0c0c'/%3E%3Ctext x='60' y='78' font-family='sans-serif' font-size='52' font-weight='700' fill='%23c4a96e' text-anchor='middle'%3ED%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0c0c0c;
+  --bg2: #161616;
+  --bg3: #1f1f1f;
+  --bg4: #2a2a2a;
+  --border: rgba(255,255,255,0.08);
+  --border2: rgba(255,255,255,0.14);
+  --text: #f0ede8;
+  --text2: #9a9590;
+  --text3: #5a5753;
+  --accent: #e8d5b0;
+  --accent2: #c4a96e;
+  --green: #4caf7d;
+  --green-bg: rgba(76,175,125,0.12);
+  --red: #e05555;
+  --red-bg: rgba(224,85,85,0.12);
+  --amber: #d4943a;
+  --amber-bg: rgba(212,148,58,0.12);
+  --blue: #5b9cf0;
+  --blue-bg: rgba(91,156,240,0.12);
+  --purple: #9b7fe8;
+  --purple-bg: rgba(155,127,232,0.12);
+  --radius: 10px;
+  --radius-sm: 6px;
+  --font: 'DM Sans', sans-serif;
+  --font-mono: 'DM Mono', monospace;
+  --nav-h: 56px;
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;overflow:hidden}
+body{font-family:var(--font);background:var(--bg);color:var(--text);font-size:14px;line-height:1.5}
+
+/* LAYOUT */
+.app{display:flex;flex-direction:column;height:100vh;height:100dvh}
+.topbar{display:flex;align-items:center;justify-content:space-between;padding:0 20px;height:52px;border-bottom:1px solid var(--border);background:var(--bg);flex-shrink:0}
+.logo{font-size:13px;font-weight:500;letter-spacing:.06em;color:var(--accent);text-transform:uppercase}
+.logo span{color:var(--text2);font-weight:300}
+.main{display:flex;flex:1;overflow:hidden}
+
+/* SIDEBAR — desktop */
+.sidebar{width:200px;border-right:1px solid var(--border);background:var(--bg);flex-shrink:0;overflow-y:auto;padding:16px 0}
+.sidebar-section{margin-bottom:20px}
+.sidebar-label{font-size:10px;letter-spacing:.1em;color:var(--text3);text-transform:uppercase;padding:0 16px 8px;font-weight:500}
+.nav-item{display:flex;align-items:center;gap:10px;padding:8px 16px;cursor:pointer;font-size:13px;color:var(--text2);transition:all .15s;border-left:2px solid transparent;white-space:nowrap}
+.nav-item:hover{color:var(--text);background:var(--bg2)}
+.nav-item.active{color:var(--accent);border-left-color:var(--accent2);background:var(--bg2)}
+.nav-item svg{flex-shrink:0;opacity:.7}
+.nav-item.active svg{opacity:1}
+
+/* CONTENT */
+.content{flex:1;overflow-y:auto;padding:24px;background:var(--bg)}
+.section{display:none}
+.section.active{display:block}
+.page-title{font-size:18px;font-weight:500;color:var(--text);margin-bottom:20px;letter-spacing:-.01em}
+
+/* CARDS */
+.card{background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius);padding:18px;margin-bottom:14px}
+.card-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.card-title{font-size:12px;font-weight:500;color:var(--text2);text-transform:uppercase;letter-spacing:.07em}
+
+/* BUTTONS */
+.btn{display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border:1px solid var(--border2);border-radius:var(--radius-sm);background:transparent;color:var(--text);font-size:13px;font-family:var(--font);cursor:pointer;transition:all .15s;white-space:nowrap}
+.btn:hover{background:var(--bg3);border-color:var(--border2)}
+.btn:active{transform:scale(.97)}
+.btn-accent{background:var(--accent2);border-color:var(--accent2);color:#0c0c0c;font-weight:500}
+.btn-accent:hover{background:var(--accent);border-color:var(--accent);color:#0c0c0c}
+.btn-sm{padding:5px 10px;font-size:12px}
+.btn-icon{padding:6px;border-radius:var(--radius-sm)}
+.copy-btn{background:var(--bg3);border-color:var(--border2);color:var(--accent)}
+.copy-btn:hover{background:var(--bg4)}
+
+/* FORM */
+.input,.select,.textarea{width:100%;padding:8px 11px;background:var(--bg3);border:1px solid var(--border2);border-radius:var(--radius-sm);color:var(--text);font-size:13px;font-family:var(--font);outline:none;transition:border .15s;-webkit-appearance:none}
+.input:focus,.select:focus,.textarea:focus{border-color:var(--accent2)}
+.select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%239a9590' stroke-width='2'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 10px center;padding-right:28px;cursor:pointer}
+.textarea{resize:vertical;min-height:70px;line-height:1.6}
+.label{font-size:11px;color:var(--text2);margin-bottom:5px;display:block;letter-spacing:.03em}
+.fg{margin-bottom:12px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+
+/* TEMPLATE BUTTONS */
+.tpl-btn{display:flex;align-items:flex-start;gap:10px;padding:10px 12px;background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius-sm);cursor:pointer;width:100%;margin-bottom:6px;transition:all .15s;text-align:left}
+.tpl-btn:hover{border-color:var(--border2);background:var(--bg3)}
+.tpl-btn.active{border-color:var(--accent2);background:rgba(196,169,110,.07)}
+.tpl-btn-icon{width:28px;height:28px;border-radius:6px;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:14px;margin-top:1px}
+.tpl-btn-text{flex:1}
+.tpl-btn-title{font-size:12px;font-weight:500;color:var(--text);line-height:1.3}
+.tpl-btn-sub{font-size:11px;color:var(--text3);margin-top:2px}
+.tpl-group-label{font-size:10px;letter-spacing:.1em;color:var(--text3);text-transform:uppercase;margin:14px 0 7px;font-weight:500}
+
+/* TEXT OUTPUT */
+.text-out{background:var(--bg3);border:1px solid var(--border);border-radius:var(--radius-sm);padding:14px;font-size:13px;line-height:1.7;white-space:pre-wrap;color:var(--text);min-height:100px;font-family:var(--font-mono);letter-spacing:.01em}
+
+/* BADGES / PILLS */
+.pill{display:inline-flex;align-items:center;gap:3px;padding:2px 8px;border-radius:20px;font-size:11px;font-weight:500;letter-spacing:.02em}
+.pill-green{background:var(--green-bg);color:var(--green)}
+.pill-red{background:var(--red-bg);color:var(--red)}
+.pill-amber{background:var(--amber-bg);color:var(--amber)}
+.pill-blue{background:var(--blue-bg);color:var(--blue)}
+.pill-purple{background:var(--purple-bg);color:var(--purple)}
+.pill-gray{background:rgba(255,255,255,.06);color:var(--text2)}
+
+/* TABLE */
+.table-wrap{overflow-x:auto;border-radius:var(--radius);border:1px solid var(--border)}
+table{width:100%;border-collapse:collapse;font-size:13px;min-width:580px}
+th{text-align:left;padding:9px 12px;color:var(--text3);font-weight:500;font-size:11px;letter-spacing:.06em;text-transform:uppercase;border-bottom:1px solid var(--border);background:var(--bg2)}
+td{padding:9px 12px;border-bottom:1px solid var(--border);vertical-align:middle;color:var(--text)}
+tr:last-child td{border-bottom:none}
+tr:hover td{background:rgba(255,255,255,.02)}
+.td-name{font-weight:500;color:var(--text)}
+
+/* MODAL */
+.modal-wrap{display:none;position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:100;align-items:center;justify-content:center;padding:20px}
+.modal-wrap.open{display:flex}
+.modal{background:var(--bg2);border:1px solid var(--border2);border-radius:var(--radius);padding:22px;width:100%;max-width:440px;max-height:90vh;overflow-y:auto}
+.modal-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}
+.modal-title{font-size:15px;font-weight:500}
+.close-btn{background:none;border:none;color:var(--text2);cursor:pointer;padding:4px;font-size:18px;line-height:1}
+.close-btn:hover{color:var(--text)}
+
+/* PLANNING */
+.event-row{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--border)}
+.event-row:last-child{border-bottom:none}
+.event-date{background:var(--bg3);border-radius:var(--radius-sm);padding:4px 8px;font-size:11px;color:var(--text2);min-width:56px;text-align:center;font-family:var(--font-mono)}
+.event-info{flex:1}
+.event-name{font-size:13px;font-weight:500}
+.event-sub{font-size:11px;color:var(--text3);margin-top:2px}
+.btn-meet{background:#1a73e8;border-color:#1a73e8;color:#fff;font-size:12px;padding:5px 10px}
+.btn-meet:hover{background:#1557b0;border-color:#1557b0;color:#fff}
+
+/* BOTTOM NAV — mobile */
+.bottom-nav{display:none;flex-direction:row;border-top:1px solid var(--border);background:var(--bg);padding-bottom:var(--safe-bottom);flex-shrink:0}
+.bottom-nav-item{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 4px;cursor:pointer;color:var(--text3);font-size:10px;transition:all .15s;border:none;background:none;font-family:var(--font)}
+.bottom-nav-item.active{color:var(--accent)}
+.bottom-nav-item svg{width:20px;height:20px}
+
+/* SETTER LAYOUT */
+.setter-layout{display:grid;grid-template-columns:220px 1fr;gap:16px;align-items:start}
+
+/* TOAST */
+.toast{position:fixed;bottom:80px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--accent2);color:#0c0c0c;font-size:13px;font-weight:500;padding:8px 18px;border-radius:20px;opacity:0;transition:all .3s;pointer-events:none;z-index:200;white-space:nowrap}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+/* SCROLLBAR */
+::-webkit-scrollbar{width:5px;height:5px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:var(--bg4);border-radius:3px}
+
+/* RESPONSIVE — tablet */
+@media(max-width:900px){
+  .sidebar{width:170px}
+  .setter-layout{grid-template-columns:180px 1fr}
+}
+
+/* RESPONSIVE — mobile */
+@media(max-width:640px){
+  .sidebar{display:none}
+  .bottom-nav{display:flex}
+  .content{padding:12px 12px 16px;-webkit-overflow-scrolling:touch}
+  .setter-layout{grid-template-columns:1fr;gap:0}
+  .grid2{grid-template-columns:1fr}
+  .page-title{font-size:16px;margin-bottom:12px}
+  .topbar{padding:0 14px;height:48px}
+  .logo{font-size:12px}
+
+  /* Template picker: horizontal scroll strip */
+  .setter-layout > div:first-child{
+    display:flex;
+    overflow-x:auto;
+    gap:6px;
+    padding-bottom:10px;
+    margin-bottom:12px;
+    scroll-snap-type:x mandatory;
+    -webkit-overflow-scrolling:touch;
+    scrollbar-width:none;
+  }
+  .setter-layout > div:first-child::-webkit-scrollbar{display:none}
+  .tpl-group-label{display:none}
+
+  /* Template buttons: compact pill style on mobile */
+  .tpl-btn{
+    flex-direction:column;
+    align-items:center;
+    padding:8px 10px;
+    min-width:70px;
+    max-width:80px;
+    border-radius:10px;
+    margin-bottom:0;
+    scroll-snap-align:start;
+    gap:5px;
+    flex-shrink:0;
+  }
+  .tpl-btn-icon{margin-top:0;font-size:11px;width:32px;height:32px}
+  .tpl-btn-text{text-align:center}
+  .tpl-btn-title{font-size:10px;line-height:1.2}
+  .tpl-btn-sub{display:none}
+
+  /* Cards */
+  .card{padding:14px;margin-bottom:10px}
+  .card-header{margin-bottom:10px}
+
+  /* Text output bigger on mobile */
+  .text-out{font-size:13px;min-height:80px;padding:12px}
+
+  /* Tables: card-style rows instead of sideways scroll */
+  .table-wrap{border:none;border-radius:0;overflow:visible}
+  table,thead,tbody,th,td,tr{display:block}
+  thead{display:none}
+  tr{background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius);margin-bottom:8px;padding:12px}
+  tr:hover td{background:transparent}
+  td{padding:3px 0;border:none;font-size:13px;display:flex;align-items:center;gap:6px;min-height:22px}
+  td:empty{display:none}
+  td::before{content:attr(data-label);font-size:10px;color:var(--text3);text-transform:uppercase;letter-spacing:.06em;min-width:72px;flex-shrink:0}
+  td:last-child{margin-top:8px;padding-top:8px;border-top:1px solid var(--border)}
+
+  /* Buttons bigger touch targets */
+  .btn{padding:9px 14px;font-size:13px}
+  .btn-sm{padding:7px 11px;font-size:12px}
+  .btn-accent{padding:9px 16px}
+
+  /* Form inputs bigger on mobile - 16px prevents iOS zoom */
+  .input,.select,.textarea{font-size:16px;padding:10px 12px}
+  .label{font-size:12px;margin-bottom:6px}
+  .fg{margin-bottom:14px}
+
+  /* Modal slides up from bottom */
+  .modal-wrap{padding:0;align-items:flex-end}
+  .modal{border-radius:18px 18px 0 0;max-height:92vh;padding:20px 18px 28px}
+  .modal-head{margin-bottom:16px}
+
+  /* Copy button bigger */
+  #copy-btn{padding:9px 16px;font-size:13px}
+
+  /* Bottom nav */
+  .bottom-nav-item{padding:10px 4px;font-size:9px;gap:2px}
+  .bottom-nav-item svg{width:22px;height:22px}
+
+  /* Toast higher to avoid nav */
+  .toast{bottom:90px;font-size:13px}
+
+  /* Show swipe hint */
+  .mobile-scroll-hint{display:block!important}
+
+  /* Action td no border */
+  td[data-label=""]{border-top:none!important;margin-top:0!important;padding-top:0!important}
+  td[data-label=""]::before{display:none}
+}
+</style>
+</head>
+<body>
+
+<div class="app">
+  <div class="topbar">
+    <div class="logo">Daily <span>Productions</span></div>
+    <div style="font-size:11px;color:var(--text3);font-family:var(--font-mono)">Admin OS</div>
+  </div>
+
+  <div class="main">
+    <!-- SIDEBAR desktop -->
+    <nav class="sidebar">
+      <div class="sidebar-section">
+        <div class="sidebar-label">Setter OS</div>
+        <div class="nav-item active" onclick="showSection('setter')" data-sec="setter">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          Teksten
+        </div>
+      </div>
+      <div class="sidebar-section">
+        <div class="sidebar-label">Werk</div>
+        <div class="nav-item" onclick="showSection('projects')" data-sec="projects">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg>
+          Projecten
+        </div>
+        <div class="nav-item" onclick="showSection('pipeline')" data-sec="pipeline">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="18" cy="18" r="3"/><circle cx="6" cy="6" r="3"/><path d="M13 6h3a2 2 0 0 1 2 2v7"/><path d="M11 18H8a2 2 0 0 1-2-2V9"/></svg>
+          Pipeline
+        </div>
+      </div>
+      <div class="sidebar-section">
+        <div class="sidebar-label">Agenda</div>
+        <div class="nav-item" onclick="showSection('planning')" data-sec="planning">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+          Planning
+        </div>
+      </div>
+    </nav>
+
+    <!-- MAIN CONTENT -->
+    <div class="content" id="main-content">
+
+      <!-- SETTER OS -->
+      <div class="section active" id="sec-setter">
+        <div class="page-title">Setter OS</div>
+        <div class="mobile-scroll-hint" style="display:none;font-size:11px;color:var(--text3);margin-bottom:6px;text-align:center;letter-spacing:.03em">← swipe om template te kiezen →</div>
+        <div class="setter-layout">
+
+          <!-- Template list -->
+          <div>
+            <div class="tpl-group-label">Call bevestiging</div>
+            <button class="tpl-btn active" onclick="setTpl('confirm_dm')" id="tpl-confirm_dm">
+              <div class="tpl-btn-icon" style="background:var(--purple-bg);color:var(--purple)">DM</div>
+              <div class="tpl-btn-text"><div class="tpl-btn-title">Via DM</div><div class="tpl-btn-sub">Instagram / LinkedIn</div></div>
+            </button>
+            <button class="tpl-btn" onclick="setTpl('confirm_meet')" id="tpl-confirm_meet">
+              <div class="tpl-btn-icon" style="background:var(--blue-bg);color:var(--blue)">GM</div>
+              <div class="tpl-btn-text"><div class="tpl-btn-title">Via website</div><div class="tpl-btn-sub">Google Meet · email</div></div>
+            </button>
+            <button class="tpl-btn" onclick="setTpl('confirm_wa')" id="tpl-confirm_wa">
+              <div class="tpl-btn-icon" style="background:var(--green-bg);color:var(--green)">WA</div>
+              <div class="tpl-btn-text"><div class="tpl-btn-title">Via website</div><div class="tpl-btn-sub">WhatsApp · kort</div></div>
+            </button>
+
+            <div class="tpl-group-label">After call</div>
+            <button class="tpl-btn" onclick="setTpl('after_email')" id="tpl-after_email">
+              <div class="tpl-btn-icon" style="background:var(--amber-bg);color:var(--amber)">✉</div>
+              <div class="tpl-btn-text"><div class="tpl-btn-title">Na call · email</div><div class="tpl-btn-sub">Deck + pakketten</div></div>
+            </button>
+            <button class="tpl-btn" onclick="setTpl('after_app')" id="tpl-after_app">
+              <div class="tpl-btn-icon" style="background:var(--green-bg);color:var(--green)">✉</div>
+              <div class="tpl-btn-text"><div class="tpl-btn-title">Na call · app</div><div class="tpl-btn-sub">WhatsApp / DM</div></div>
+            </button>
+
+            <div class="tpl-group-label">Deck doorsturen</div>
+            <button class="tpl-btn" onclick="setTpl('deck_algemeen')" id="tpl-deck_algemeen">
+              <div class="tpl-btn-icon" style="background:var(--amber-bg);color:var(--amber)">D</div>
+              <div class="tpl-btn-text"><div class="tpl-btn-title">Deck · algemeen</div><div class="tpl-btn-sub">Email</div></div>
+            </button>
+            <button class="tpl-btn" onclick="setTpl('deck_website')" id="tpl-deck_website">
+              <div class="tpl-btn-icon" style="background:var(--blue-bg);color:var(--blue)">D</div>
+              <div class="tpl-btn-text"><div class="tpl-btn-title">Deck · website</div><div class="tpl-btn-sub">Interesse pakketten</div></div>
+            </button>
+
+            <div class="tpl-group-label">Betaling</div>
+            <button class="tpl-btn" onclick="setTpl('factuur')" id="tpl-factuur">
+              <div class="tpl-btn-icon" style="background:var(--green-bg);color:var(--green)">€</div>
+              <div class="tpl-btn-text"><div class="tpl-btn-title">Factuur</div><div class="tpl-btn-sub">Eerste factuur</div></div>
+            </button>
+            <button class="tpl-btn" onclick="setTpl('herinnering1')" id="tpl-herinnering1">
+              <div class="tpl-btn-icon" style="background:var(--amber-bg);color:var(--amber)">1</div>
+              <div class="tpl-btn-text"><div class="tpl-btn-title">1e herinnering</div><div class="tpl-btn-sub">Factuur</div></div>
+            </button>
+            <button class="tpl-btn" onclick="setTpl('herinnering2')" id="tpl-herinnering2">
+              <div class="tpl-btn-icon" style="background:var(--amber-bg);color:var(--amber)">2</div>
+              <div class="tpl-btn-text"><div class="tpl-btn-title">2e herinnering</div><div class="tpl-btn-sub">Factuur</div></div>
+            </button>
+            <button class="tpl-btn" onclick="setTpl('herinnering3')" id="tpl-herinnering3">
+              <div class="tpl-btn-icon" style="background:var(--red-bg);color:var(--red)">3</div>
+              <div class="tpl-btn-text"><div class="tpl-btn-title">3e herinnering</div><div class="tpl-btn-sub">Laatste</div></div>
+            </button>
+
+            <div class="tpl-group-label">DM Outreach</div>
+            <button class="tpl-btn" onclick="setTpl('dm1')" id="tpl-dm1">
+              <div class="tpl-btn-icon" style="background:var(--purple-bg);color:var(--purple)">1</div>
+              <div class="tpl-btn-text"><div class="tpl-btn-title">Bericht 1</div><div class="tpl-btn-sub">Eerste contact</div></div>
+            </button>
+            <button class="tpl-btn" onclick="setTpl('dm2')" id="tpl-dm2">
+              <div class="tpl-btn-icon" style="background:var(--purple-bg);color:var(--purple)">2</div>
+              <div class="tpl-btn-text"><div class="tpl-btn-title">Bericht 2</div><div class="tpl-btn-sub">Brand compliment</div></div>
+            </button>
+            <button class="tpl-btn" onclick="setTpl('dm3')" id="tpl-dm3">
+              <div class="tpl-btn-icon" style="background:var(--purple-bg);color:var(--purple)">3</div>
+              <div class="tpl-btn-text"><div class="tpl-btn-title">Bericht 3</div><div class="tpl-btn-sub">Deck link</div></div>
+            </button>
+            <button class="tpl-btn" onclick="setTpl('dm_followup')" id="tpl-dm_followup">
+              <div class="tpl-btn-icon" style="background:var(--blue-bg);color:var(--blue)">FU</div>
+              <div class="tpl-btn-text"><div class="tpl-btn-title">Follow-up</div><div class="tpl-btn-sub">Call voorstellen</div></div>
+            </button>
+            <button class="tpl-btn" onclick="setTpl('dm_niet')" id="tpl-dm_niet">
+              <div class="tpl-btn-icon" style="background:rgba(255,255,255,.05);color:var(--text3)">✕1</div>
+              <div class="tpl-btn-text"><div class="tpl-btn-title">Niet geïnteresseerd 1</div><div class="tpl-btn-sub">Vriendelijk afsluiten</div></div>
+            </button>
+            <button class="tpl-btn" onclick="setTpl('dm_niet2')" id="tpl-dm_niet2">
+              <div class="tpl-btn-icon" style="background:rgba(255,255,255,.05);color:var(--text3)">✕2</div>
+              <div class="tpl-btn-text"><div class="tpl-btn-title">Niet geïnteresseerd 2</div><div class="tpl-btn-sub">Met website link</div></div>
+            </button>
+            <button class="tpl-btn" onclick="setTpl('dm_noreply')" id="tpl-dm_noreply">
+              <div class="tpl-btn-icon" style="background:rgba(255,255,255,.05);color:var(--text3)">…1</div>
+              <div class="tpl-btn-text"><div class="tpl-btn-title">Geen reactie 1</div><div class="tpl-btn-sub">Check-in</div></div>
+            </button>
+            <button class="tpl-btn" onclick="setTpl('dm_noreply2')" id="tpl-dm_noreply2">
+              <div class="tpl-btn-icon" style="background:rgba(255,255,255,.05);color:var(--text3)">…2</div>
+              <div class="tpl-btn-text"><div class="tpl-btn-title">Geen reactie 2</div><div class="tpl-btn-sub">Meedenken + call</div></div>
+            </button>
+            <button class="tpl-btn" onclick="setTpl('dm_noreply3')" id="tpl-dm_noreply3">
+              <div class="tpl-btn-icon" style="background:rgba(255,255,255,.05);color:var(--text3)">…3</div>
+              <div class="tpl-btn-text"><div class="tpl-btn-title">Geen reactie 3</div><div class="tpl-btn-sub">Call inplannen</div></div>
+            </button>
+            <button class="tpl-btn" onclick="setTpl('dm_prijzen')" id="tpl-dm_prijzen">
+              <div class="tpl-btn-icon" style="background:var(--green-bg);color:var(--green)">€?</div>
+              <div class="tpl-btn-text"><div class="tpl-btn-title">Vragen over prijzen</div><div class="tpl-btn-sub">Antwoord + call</div></div>
+            </button>
+            <button class="tpl-btn" onclick="setTpl('dm_afsluiting')" id="tpl-dm_afsluiting">
+              <div class="tpl-btn-icon" style="background:var(--amber-bg);color:var(--amber)">Nw</div>
+              <div class="tpl-btn-text"><div class="tpl-btn-title">Afsluiting</div><div class="tpl-btn-sub">Nieuwsbrief</div></div>
+            </button>
+          </div>
+
+          <!-- Right panel -->
+          <div>
+            <div class="card" id="setter-vars-card">
+              <div class="card-header">
+                <div class="card-title" id="setter-card-title">Invullen</div>
+                <span id="channel-badge" class="pill pill-purple">DM</span>
+              </div>
+              <div id="var-fields"></div>
+              <div id="no-vars-msg" style="display:none;font-size:12px;color:var(--text3);padding:4px 0">Geen variabelen — tekst staat klaar om te kopiëren.</div>
+            </div>
+            <div class="card">
+              <div class="card-header">
+                <div class="card-title">Tekst</div>
+                <button class="btn btn-sm copy-btn" onclick="copyText()" id="copy-btn">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                  Kopieer
+                </button>
+              </div>
+              <div class="text-out" id="text-output">Selecteer een template...</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PROJECTEN -->
+      <div class="section" id="sec-projects">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:20px">
+          <div class="page-title" style="margin-bottom:0">Projecten</div>
+          <button class="btn btn-accent btn-sm" onclick="openModal('modal-project')">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg>
+            Nieuw project
+          </button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Client</th><th>Project</th><th>Type</th><th>Stage</th><th>Value</th><th>Deadline</th><th>Shootday</th><th>Deposit</th><th>Next action</th><th></th>
+              </tr>
+            </thead>
+            <tbody id="projects-tbody">
+              <tr>
+                <td class="td-name" data-label="Client">Nike BE</td>
+                <td data-label="Project">Brand film</td>
+                <td data-label="Type"><span class="pill pill-purple">Brand</span></td>
+                <td data-label="Stage"><span class="pill pill-blue">Shooting</span></td>
+                <td data-label="Value">€8.500</td><td data-label="Deadline">15 jun</td><td data-label="Shootday">3 jun</td>
+                <td data-label="Deposit"><span class="pill pill-green">✓ Paid</span></td>
+                <td data-label="Next action" style="color:var(--text2);font-size:12px">Script finaliseren</td>
+                <td><button class="btn btn-icon btn-sm" onclick="openModal('modal-project')"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></svg></button></td>
+              </tr>
+              <tr>
+                <td class="td-name" data-label="Client">Colruyt</td>
+                <td data-label="Project">Social content</td>
+                <td data-label="Type"><span class="pill pill-green">Social</span></td>
+                <td data-label="Stage"><span class="pill pill-amber">Editing</span></td>
+                <td data-label="Value">€3.200</td><td data-label="Deadline">20 jun</td><td data-label="Shootday">—</td>
+                <td data-label="Deposit"><span class="pill pill-red">Pending</span></td>
+                <td data-label="Next action" style="color:var(--text2);font-size:12px">Editwerk afronden</td>
+                <td><button class="btn btn-icon btn-sm" onclick="openModal('modal-project')"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></svg></button></td>
+              </tr>
+              <tr>
+                <td class="td-name" data-label="Client">Delhaize</td>
+                <td data-label="Project">Product video</td>
+                <td data-label="Type"><span class="pill pill-amber">Product</span></td>
+                <td data-label="Stage"><span class="pill pill-purple">Planning</span></td>
+                <td data-label="Value">€5.000</td><td data-label="Deadline">8 jul</td><td data-label="Shootday">18 jun</td>
+                <td data-label="Deposit"><span class="pill pill-green">✓ Paid</span></td>
+                <td data-label="Next action" style="color:var(--text2);font-size:12px">Locatie bevestigen</td>
+                <td><button class="btn btn-icon btn-sm" onclick="openModal('modal-project')"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></svg></button></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- PIPELINE -->
+      <div class="section" id="sec-pipeline">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:20px">
+          <div class="page-title" style="margin-bottom:0">Pipeline & Outreach</div>
+          <button class="btn btn-accent btn-sm" onclick="openModal('modal-lead')">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg>
+            Nieuw lead
+          </button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Brand</th><th>Contact</th><th>Email</th><th>Channel</th><th>Stage</th><th>Last contact</th><th>Follow-up</th><th>Actie</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="td-name" data-label="Brand">Lidl BE</td>
+                <td data-label="Contact">Tom Janssen</td>
+                <td data-label="Email" style="font-size:12px;color:var(--text2)">t.janssen@lidl.be</td>
+                <td data-label="Channel"><span class="pill pill-blue">LinkedIn</span></td>
+                <td data-label="Stage"><span class="pill pill-blue">Lead</span></td>
+                <td data-label="Last contact">28 mei</td>
+                <td data-label="Follow-up" style="color:var(--amber);font-weight:500">Vandaag</td>
+                <td data-label=""><button class="btn btn-sm" onclick="quickSetter('Tom Janssen')">Setter</button></td>
+              </tr>
+              <tr>
+                <td class="td-name" data-label="Brand">Brantano</td>
+                <td data-label="Contact">Lisa De Smet</td>
+                <td data-label="Email" style="font-size:12px;color:var(--text2)">l.desmet@brantano.be</td>
+                <td data-label="Channel"><span class="pill pill-amber">Email</span></td>
+                <td data-label="Stage"><span class="pill pill-amber">Proposal</span></td>
+                <td data-label="Last contact">25 mei</td>
+                <td data-label="Follow-up">3 jun</td>
+                <td data-label=""><button class="btn btn-sm" onclick="quickSetter('Lisa De Smet')">Setter</button></td>
+              </tr>
+              <tr>
+                <td class="td-name" data-label="Brand">JBC</td>
+                <td data-label="Contact">An Wouters</td>
+                <td data-label="Email" style="font-size:12px;color:var(--text2)">an@jbc.be</td>
+                <td data-label="Channel"><span class="pill pill-blue">LinkedIn</span></td>
+                <td data-label="Stage"><span class="pill pill-purple">Negotiation</span></td>
+                <td data-label="Last contact">30 mei</td>
+                <td data-label="Follow-up">6 jun</td>
+                <td data-label=""><button class="btn btn-sm" onclick="quickSetter('An Wouters')">Setter</button></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- PLANNING -->
+      <div class="section" id="sec-planning">
+        <div class="page-title">Planning</div>
+        <div class="grid2" style="align-items:start">
+          <div>
+            <div class="card">
+              <div class="card-header"><div class="card-title">Call inplannen</div></div>
+              <div class="fg"><label class="label">Naam client</label><input class="input" id="call-naam" placeholder="bijv. Tom Janssen"></div>
+              <div class="fg"><label class="label">Datum</label><input class="input" type="date" id="call-datum"></div>
+              <div class="fg"><label class="label">Tijd</label><input class="input" type="time" id="call-tijd" value="10:00"></div>
+              <div class="fg"><label class="label">Duur</label>
+                <select class="select" id="call-duur">
+                  <option value="30">30 min</option>
+                  <option value="60" selected>1 uur</option>
+                  <option value="90">1,5 uur</option>
+                </select>
+              </div>
+              <div class="fg">
+                <label class="label">Gasten (e-mail)</label>
+                <div id="guests-list" style="display:flex;flex-direction:column;gap:6px;margin-bottom:6px"></div>
+                <div style="display:flex;gap:6px">
+                  <input class="input" id="guest-input" type="email" placeholder="email@bedrijf.com" style="flex:1" onkeydown="if(event.key==='Enter'){event.preventDefault();addGuest()}">
+                  <button class="btn btn-sm" onclick="addGuest()" style="flex-shrink:0;white-space:nowrap">+ Toevoegen</button>
+                </div>
+              </div>
+              <div class="fg"><label class="label">Beschrijving / notitie</label><textarea class="textarea" id="call-notitie" placeholder="bijv. Bespreking pakketten, intro call..." style="min-height:52px"></textarea></div>
+              <div class="fg" style="display:flex;align-items:center;gap:8px;padding:4px 0">
+                <input type="checkbox" id="call-reminder" style="accent-color:var(--accent2);width:14px;height:14px;cursor:pointer">
+                <label for="call-reminder" style="font-size:12px;color:var(--text2);cursor:pointer">Automatische herinnering inschakelen</label>
+              </div>
+              <button class="btn btn-meet" style="width:100%;justify-content:center;margin-bottom:8px" onclick="createGoogleMeet()">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m15 10 4.553-2.069A1 1 0 0 1 21 8.87v6.26a1 1 0 0 1-1.447.899L15 14M3 8a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+                Plan in Google Meet
+              </button>
+              <button class="btn" style="width:100%;justify-content:center;font-size:12px" onclick="planEnSetter()">
+                Inplannen + bevestigingstekst
+              </button>
+            </div>
+          </div>
+          <div>
+            <div class="card">
+              <div class="card-header"><div class="card-title">Komende items</div>
+                <a href="https://calendar.google.com" target="_blank" class="btn btn-sm">Google Calendar ↗</a>
+              </div>
+              <div class="event-row">
+                <div class="event-date" style="background:var(--amber-bg);color:var(--amber)">Vandaag</div>
+                <div class="event-info"><div class="event-name">Call — Lidl BE</div><div class="event-sub">14:00 · Google Meet</div></div>
+                <a href="https://meet.google.com" target="_blank" class="btn btn-sm btn-meet">Join</a>
+              </div>
+              <div class="event-row">
+                <div class="event-date">3 jun</div>
+                <div class="event-info"><div class="event-name">Shootday — Nike BE</div><div class="event-sub">09:00 · On location</div></div>
+              </div>
+              <div class="event-row">
+                <div class="event-date">6 jun</div>
+                <div class="event-info"><div class="event-name">Leveren — Colruyt</div><div class="event-sub">Deadline editwerk</div></div>
+              </div>
+              <div class="event-row">
+                <div class="event-date">8 jul</div>
+                <div class="event-info"><div class="event-name">Shootday — Delhaize</div><div class="event-sub">Product video</div></div>
+              </div>
+            </div>
+
+            <div class="card" style="margin-top:0">
+              <div class="card-header"><div class="card-title">🔔 Herinneringen & Follow-ups</div></div>
+              <div class="table-wrap" style="border:none;border-radius:0">
+                <table style="min-width:0">
+                  <thead><tr><th>Naam</th><th>Datum</th><th>Type</th></tr></thead>
+                  <tbody id="followup-reminders-body"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- end content -->
+  </div><!-- end main -->
+
+  <!-- BOTTOM NAV mobile -->
+  <nav class="bottom-nav">
+    <button class="bottom-nav-item active" onclick="showSection('setter')" data-sec="setter">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+      Setter
+    </button>
+    <button class="bottom-nav-item" onclick="showSection('projects')" data-sec="projects">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg>
+      Projecten
+    </button>
+    <button class="bottom-nav-item" onclick="showSection('pipeline')" data-sec="pipeline">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="18" cy="18" r="3"/><circle cx="6" cy="6" r="3"/><path d="M13 6h3a2 2 0 0 1 2 2v7M11 18H8a2 2 0 0 1-2-2V9"/></svg>
+      Pipeline
+    </button>
+    <button class="bottom-nav-item" onclick="showSection('planning')" data-sec="planning">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+      Planning
+    </button>
+  </nav>
+
+</div><!-- end app -->
+
+<!-- MODALS -->
+<div class="modal-wrap" id="modal-project">
+  <div class="modal">
+    <div class="modal-head"><span class="modal-title">Nieuw project</span><button class="close-btn" onclick="closeModal('modal-project')">✕</button></div>
+    <div class="grid2">
+      <div class="fg"><label class="label">Client</label><input class="input" placeholder="Naam client"></div>
+      <div class="fg"><label class="label">Project naam</label><input class="input" placeholder="bijv. Brand film"></div>
+    </div>
+    <div class="grid2">
+      <div class="fg"><label class="label">Type</label><select class="select"><option>Brand</option><option>Social</option><option>Product</option><option>Campaign</option></select></div>
+      <div class="fg"><label class="label">Stage</label><select class="select"><option>Planning</option><option>Shooting</option><option>Editing</option><option>Delivered</option></select></div>
+    </div>
+    <div class="grid2">
+      <div class="fg"><label class="label">Value (€)</label><input class="input" type="number" placeholder="0"></div>
+      <div class="fg"><label class="label">Deadline</label><input class="input" type="date"></div>
+    </div>
+    <div class="grid2">
+      <div class="fg"><label class="label">Shootday</label><input class="input" type="date"></div>
+      <div class="fg"><label class="label">Deposit</label><select class="select"><option>Pending</option><option>Paid</option></select></div>
+    </div>
+    <div class="fg"><label class="label">Next action</label><input class="input" placeholder="bijv. Script finaliseren"></div>
+    <div class="fg"><label class="label">Notitie</label><textarea class="textarea" style="min-height:52px"></textarea></div>
+    <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:6px">
+      <button class="btn" onclick="closeModal('modal-project')">Annuleer</button>
+      <button class="btn btn-accent" onclick="closeModal('modal-project')">Opslaan</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-wrap" id="modal-lead">
+  <div class="modal">
+    <div class="modal-head"><span class="modal-title">Nieuw lead</span><button class="close-btn" onclick="closeModal('modal-lead')">✕</button></div>
+    <div class="grid2">
+      <div class="fg"><label class="label">Brand</label><input class="input" placeholder="Bedrijfsnaam"></div>
+      <div class="fg"><label class="label">Contact</label><input class="input" placeholder="Naam"></div>
+    </div>
+    <div class="grid2">
+      <div class="fg"><label class="label">Email</label><input class="input" type="email" placeholder="email@bedrijf.com"></div>
+      <div class="fg"><label class="label">Channel</label><select class="select"><option>LinkedIn</option><option>Email</option><option>Instagram</option><option>WhatsApp</option><option>Website</option><option>Referral</option></select></div>
+    </div>
+    <div class="grid2">
+      <div class="fg"><label class="label">Stage</label><select class="select"><option>Lead</option><option>Proposal</option><option>Negotiation</option><option>Won</option><option>Lost</option></select></div>
+      <div class="fg"><label class="label">Follow-up datum</label><input class="input" type="date"></div>
+    </div>
+    <div class="fg"><label class="label">Notitie</label><textarea class="textarea" style="min-height:52px"></textarea></div>
+    <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:6px">
+      <button class="btn" onclick="closeModal('modal-lead')">Annuleer</button>
+      <button class="btn btn-accent" onclick="closeModal('modal-lead')">Opslaan</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast">Gekopieerd!</div>
+
+<script>
+const SIG = `Met vriendelijke groet, / Best regards,\nElla - Creative Founder\nDaily Productions\nMobile: +31640131782 | https://wa.link/vbos1h\nE-mail: Info@dailyproductions.nl\nInstagram: @Daily.productions`;
+
+const SIG_SHORT = `Met vriendelijke groet, / Best regards,\nElla - Creative Founder\nDaily Productions\nMobile: +31640131782\nE-mail: Info@dailyproductions.nl\nInstagram: @Daily.productions`;
+
+const TEMPLATES = {
+  confirm_dm: {
+    title: 'Call bevestiging · DM',
+    channel: 'DM', channelClass: 'pill-purple',
+    vars: ['naam','datum','tijd'],
+    text: (v) => `Hi${v.naam ? ' '+v.naam : ''},\n\nHierbij een bevestiging van onze call:\n📅 Datum: ${v.datum||'[datum]'}\n🕑 Tijd: ${v.tijd||'[tijd]'}\n\nTijdens de call bespreken we jouw brand en hoe Daily Productions je daarin kan ondersteunen.\nHeb je vragen vooraf? Voor vragen kun je altijd terecht op de gegevens hieronder.\nTot dan!\n\n${SIG}`
+  },
+  confirm_meet: {
+    title: 'Call bevestiging · Website · Google Meet',
+    channel: 'Google Meet', channelClass: 'pill-blue',
+    vars: ['naam','datum','tijd'],
+    text: (v) => `Hi${v.naam ? ' '+v.naam : ''},\n\nHierbij een bevestiging van onze call:\n📅 Datum: ${v.datum||'[datum]'}\n🕑 Tijd: ${v.tijd||'[tijd]'}\n\nTijdens de call bespreken we jouw brand en hoe Daily Productions je daarin kan ondersteunen.\nHeb je vragen vooraf? Voor vragen kun je altijd terecht op de gegevens hieronder.\nTot dan!\n\n${SIG}`
+  },
+  confirm_wa: {
+    title: 'Call bevestiging · WhatsApp',
+    channel: 'WhatsApp', channelClass: 'pill-green',
+    vars: [],
+    text: () => `Hi, Ella hier🙌🏾\nLeuk dat jullie interesse hebben! Jullie hebben zojuist een bevestigingsmail ontvangen met daarin onze afspraak.\nTot dan!`
+  },
+  after_email: {
+    title: 'After call · Email',
+    channel: 'Email', channelClass: 'pill-amber',
+    vars: [],
+    subject: 'Daily Productions | Leuk om kennis te maken',
+    text: () => `Hi,\n\nBedankt voor het fijne gesprek! We hopen dat het waardevol voor jullie was.\n\nZoals besproken ontvangen jullie hierbij onze deck met cases en pakketten, inclusief prijsindicaties.\nHet mooie aan onze pakketten is dat er voor elk budget iets bij zit, en wat voor jullie belangrijk is, is vrijwel altijd samen te stellen.\n\nWillen jullie een pakket samenstellen voor jullie volgende campagne? Stuur ons gerust een bericht en we kijken het samen door.\n\nhttps://dailproductions.com/branding\n\nHeb je in de tussentijd vragen? Neem gerust contact met ons op.\n\n${SIG}`
+  },
+  after_app: {
+    title: 'After call · App/DM',
+    channel: 'WhatsApp / DM', channelClass: 'pill-green',
+    vars: [],
+    text: () => `Hey man Ella hier!\n\nHier is onze deck met alle info, ik heb het ook via mail toegestuurd.\nhttps://dailproductions.com/branding\n\nAls je vragen hebt of nog iets wil bespreken laat het altijd weten 🤝`
+  },
+  deck_algemeen: {
+    title: 'Deck doorsturen · Algemeen',
+    channel: 'Email', channelClass: 'pill-amber',
+    vars: ['naam','bedrijf'],
+    text: (v) => `Hi ${v.naam||''},\n\nDe deck voor ${v.bedrijf||'[bedrijf]'} staat klaar.\n\nJe kan een gratis account aanmaken en alle informatie toevoegen zoals je logo, inspiratie en ideeën. Zodra je dit invult, zien wij het automatisch aan onze kant.\n\nHeb je verder nog vragen? Dan horen wij het graag.\n\nhttps://dailproductions.com/branding\n\n${SIG}`
+  },
+  deck_website: {
+    title: 'Deck doorsturen · Website interesse',
+    channel: 'Email', channelClass: 'pill-amber',
+    vars: [],
+    subject: 'Daily Productions | Onze branding pakketten',
+    text: () => `Hi,\n\nBedankt voor jullie interesse in onze branding pakketten.\n\nHierbij sturen we jullie graag onze deck met cases en pakketten, inclusief prijsindicaties:\nhttps://dailproductions.com/branding\n\nHet mooie aan onze pakketten is dat er voor elk budget mogelijkheden zijn, en vrijwel alles op maat samengesteld kan worden op basis van jullie wensen en doelstellingen.\n\nHebben jullie interesse om samen een pakket samen te stellen voor een toekomstige campagne? Stuur ons gerust een bericht, dan kijken we er samen naar.\n\nHebben jullie ondertussen nog vragen? Neem gerust contact met ons op.\n\n${SIG}`
+  },
+  factuur: {
+    title: 'Factuur',
+    channel: 'Email', channelClass: 'pill-green',
+    vars: ['betaallink'],
+    subject: 'Daily Productions | Factuur',
+    text: (v) => `Hi,\n\nSuper dat we gaan samenwerken! 🙌\n\nZoals besproken stuur ik je hierbij de factuur. Zodra de aanbetaling is ontvangen, plannen we alles verder in.\n\nVoor je gemak kun je makkelijk betalen via de onderstaande betaallink:\n${v.betaallink||'[betaallink]'}\n\nBij vragen ben ik bereikbaar op de gegevens hieronder.\n\nTot snel!\n\n${SIG_SHORT}`
+  },
+  herinnering1: {
+    title: '1e herinnering factuur',
+    channel: 'Email', channelClass: 'pill-amber',
+    vars: ['betaallink'],
+    subject: 'Daily Productions | 1e herinnering Factuur',
+    text: (v) => `Beste relatie,\n\nDit is een herinnering met betrekking tot de openstaande factuur. Wij hebben de betaling nog niet mogen ontvangen.\n\nWij verzoeken u vriendelijk het openstaande bedrag zo spoedig mogelijk te voldoen. Voor uw gemak kunt u gebruikmaken van onderstaande betaallink:\n${v.betaallink||'[betaallink]'}\n\nAlvast hartelijk dank voor uw betaling.\n\n${SIG_SHORT}`
+  },
+  herinnering2: {
+    title: '2e herinnering factuur',
+    channel: 'Email', channelClass: 'pill-amber',
+    vars: ['betaallink'],
+    subject: 'Daily Productions | 2de herinnering Factuur',
+    text: (v) => `Beste relatie,\n\nDit is een tweede herinnering met betrekking tot de openstaande factuur. Wij hebben de betaling nog niet mogen ontvangen.\n\nWij verzoeken u vriendelijk het openstaande bedrag zo spoedig mogelijk te voldoen. Voor uw gemak kunt u gebruikmaken van onderstaande betaallink:\n${v.betaallink||'[betaallink]'}\n\nAlvast hartelijk dank voor uw betaling.\n\n${SIG_SHORT}`
+  },
+  herinnering3: {
+    title: '3e herinnering factuur',
+    channel: 'Email', channelClass: 'pill-red',
+    vars: ['betaallink'],
+    subject: 'Daily Productions | 3de herinnering Factuur',
+    text: (v) => `Beste relatie,\n\nDit is de laatste herinnering met betrekking tot de openstaande factuur. Wij hebben de betaling nog niet mogen ontvangen.\n\nWij verzoeken u vriendelijk het openstaande bedrag zo spoedig mogelijk te voldoen. Voor uw gemak kunt u gebruikmaken van onderstaande betaallink:\n${v.betaallink||'[betaallink]'}\n\nAlvast hartelijk dank voor uw betaling.\n\n${SIG_SHORT}`
+  },
+  dm1: {
+    title: 'DM Outreach — Bericht 1',
+    channel: 'DM', channelClass: 'pill-purple',
+    vars: [],
+    text: () => `Hey!\n\nBen je op zoek naar iets voor jouw branding, of kunnen we je helpen om geïnspireerd te worden?\n\nEither way, here to help! 🙌`
+  },
+  dm2: {
+    title: 'DM Outreach — Bericht 2',
+    channel: 'DM', channelClass: 'pill-purple',
+    vars: [],
+    text: () => `Ik zag de brand voorbij komen, heel sterk! Hoelang bestaat het merk al?`
+  },
+  dm3: {
+    title: 'DM Outreach — Bericht 3',
+    channel: 'DM', channelClass: 'pill-purple',
+    vars: [],
+    text: () => `Hier kun je wat bekijken van wat we voor andere brands hebben gerealiseerd: Dailproductions.com\n\nMisschien zit er iets tussen dat in de toekomst goed aansluit. Je mag in ieder geval altijd vrijblijvend een gratis call inplannen 🙌`
+  },
+  dm_followup: {
+    title: 'DM Follow-up',
+    channel: 'DM', channelClass: 'pill-blue',
+    vars: [],
+    text: () => `Nice! Wij produceren campagnes voor brands van creatief concept tot complete uitvoering.\n\nHet leek ons tof om eens mee te denken over wat we voor jullie kunnen betekenen. Zullen we een call inplannen?\n\nDan laten we zien wat we voor andere brands hebben gedaan en kunnen we de mogelijkheden verder bespreken.`
+  },
+  dm_niet: {
+    title: 'Niet geïnteresseerd — optie 1',
+    channel: 'DM', channelClass: 'pill-gray',
+    vars: [],
+    text: () => `Helemaal begrijpelijk!\n\nHier kun je wat bekijken van wat we voor andere brands hebben gerealiseerd: Dailproductions.com\n\nMisschien zit er iets tussen dat in de toekomst goed aansluit. Je mag in ieder geval altijd vrijblijvend een gratis call inplannen 🙌`
+  },
+  dm_niet2: {
+    title: 'Niet geïnteresseerd — optie 2',
+    channel: 'DM', channelClass: 'pill-gray',
+    vars: [],
+    text: () => `Okey, geen probleem! Mocht er in de toekomst toch behoefte zijn hier kun je wat bekijken van wat we voor andere brands hebben gerealiseerd: Dailproductions.com\n\nMisschien zit er iets tussen dat in de toekomst goed aansluit. Je mag in ieder geval altijd vrijblijvend een gratis call inplannen 🙌`
+  },
+  dm_noreply: {
+    title: 'Geen reactie — check-in (1)',
+    channel: 'DM', channelClass: 'pill-gray',
+    vars: [],
+    text: () => `Hi!\n\nWilde even checken of je mijn bericht nog had gezien.\n\nAls je wil kunnen we kort bellen dan kunnen we direct wat concretere indicaties geven.`
+  },
+  dm_noreply2: {
+    title: 'Geen reactie — meedenken (2)',
+    channel: 'DM', channelClass: 'pill-gray',
+    vars: [],
+    text: () => `Hi!\n\nWilde even checken of je mijn bericht nog had gezien\n\nWe denken graag even mee over wat het beste past qua aanpak en budget.\n\nAls je wil kunnen we kort bellen dan kunnen we direct wat concretere indicaties geven.`
+  },
+  dm_noreply3: {
+    title: 'Geen reactie — call inplannen (3)',
+    channel: 'DM', channelClass: 'pill-gray',
+    vars: [],
+    text: () => `Hi,\nLaten we een korte call inplannen om kennis te maken. Dan nemen we jullie meteen mee in wat we voor andere partijen hebben gedaan en hoe we mogelijk ook voor jullie in de toekomst waarde kunnen toevoegen.`
+  },
+  dm_prijzen: {
+    title: 'Vragen over prijzen',
+    channel: 'DM', channelClass: 'pill-green',
+    vars: [],
+    text: () => `Thanks 🙌\n\nDe exacte aanpak en prijzen hangen af van of het om een samenwerking of een losse campagne/project gaat en hoe uitgebreid we het traject maken.\n\nDat verschilt dus per klant. We kijken altijd samen naar wat het beste past bij jullie doelen en situatie.\n\nWe kunnen daarbij ook eerdere projecten laten zien zodat je een goed beeld krijgt van de kwaliteit en de resultaten die we leveren.\n\nAls je wil kunnen we kort bellen dan kunnen we direct wat concretere indicaties geven.`
+  },
+  dm_afsluiting: {
+    title: 'Afsluiting — nieuwsbrief',
+    channel: 'DM', channelClass: 'pill-amber',
+    vars: [],
+    text: () => `Hi!\n\nWe sturen maandelijks nieuwsbrieven met deals, updates en nieuw aanbod. Mocht je interesse hebben, stuur dan gerust je e-mailadres door!\n\nGroetjes\nTeam Daily Productions`
+  }
+};
+
+let currentTpl = 'confirm_dm';
+const varValues = {};
+
+function setTpl(id) {
+  currentTpl = id;
+  document.querySelectorAll('.tpl-btn').forEach(b => b.classList.remove('active'));
+  const btn = document.getElementById('tpl-'+id);
+  if(btn) btn.classList.add('active');
+  renderVarFields();
+  updatePreview();
+  // scroll to top of right panel on mobile
+  document.getElementById('setter-vars-card').scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+
+function renderVarFields() {
+  const tpl = TEMPLATES[currentTpl];
+  const container = document.getElementById('var-fields');
+  const noVarsMsg = document.getElementById('no-vars-msg');
+  document.getElementById('setter-card-title').textContent = tpl.title;
+  const badge = document.getElementById('channel-badge');
+  badge.textContent = tpl.channel;
+  badge.className = 'pill ' + tpl.channelClass;
+  container.innerHTML = '';
+
+  const varLabels = {
+    datum: {label:'Datum', type:'date'},
+    tijd: {label:'Tijd', type:'time'},
+    naam: {label:'Naam (optioneel)', type:'text', placeholder:'bijv. Sarah'},
+    bedrijf: {label:'Bedrijfsnaam', type:'text', placeholder:'bijv. Nike BE'},
+    betaallink: {label:'Betaallink', type:'text', placeholder:'https://...'}
+  };
+
+  if(tpl.vars.length === 0) {
+    noVarsMsg.style.display = 'block';
+    if(tpl.subject) {
+      const sg = document.createElement('div');
+      sg.className = 'fg';
+      sg.innerHTML = `<label class="label">Onderwerp (kopieer)</label><input class="input" value="${tpl.subject}" readonly style="color:var(--text2)">`;
+      container.appendChild(sg);
+      noVarsMsg.style.display = 'none';
+    }
+  } else {
+    noVarsMsg.style.display = 'none';
+    tpl.vars.forEach(v => {
+      const info = varLabels[v] || {label:v, type:'text', placeholder:''};
+      const div = document.createElement('div');
+      div.className = 'fg';
+      div.innerHTML = `<label class="label">${info.label}</label><input class="input" type="${info.type}" id="var-${v}" placeholder="${info.placeholder||''}" value="${varValues[v]||''}">`;
+      container.appendChild(div);
+      container.querySelector('#var-'+v).addEventListener('input', e => {
+        varValues[v] = e.target.value; updatePreview();
+      });
+    });
+    if(tpl.subject) {
+      const sg = document.createElement('div');
+      sg.className = 'fg';
+      sg.innerHTML = `<label class="label">Onderwerp (kopieer)</label><input class="input" value="${tpl.subject}" readonly style="color:var(--text2)">`;
+      container.appendChild(sg);
+    }
+  }
+}
+
+function getVarValues() {
+  const tpl = TEMPLATES[currentTpl];
+  const out = {};
+  tpl.vars.forEach(v => {
+    const el = document.getElementById('var-'+v);
+    if(!el) return;
+    if(v === 'datum' && el.value) {
+      const d = new Date(el.value+'T12:00:00');
+      out[v] = d.toLocaleDateString('nl-NL',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+    } else {
+      out[v] = el.value;
+    }
+  });
+  return out;
+}
+
+function updatePreview() {
+  const tpl = TEMPLATES[currentTpl];
+  document.getElementById('text-output').textContent = tpl.text(getVarValues());
+}
+
+function copyText() {
+  const text = document.getElementById('text-output').textContent;
+  navigator.clipboard.writeText(text).then(() => showToast('Gekopieerd! ✓'));
+}
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2000);
+}
+
+function showSection(id) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.getElementById('sec-'+id).classList.add('active');
+  document.querySelectorAll('[data-sec]').forEach(el => {
+    el.classList.toggle('active', el.dataset.sec === id);
+  });
+}
+
+function openModal(id){ document.getElementById(id).classList.add('open'); }
+function closeModal(id){ document.getElementById(id).classList.remove('open'); }
+
+document.querySelectorAll('.modal-wrap').forEach(m => {
+  m.addEventListener('click', e => { if(e.target === m) m.classList.remove('open'); });
+});
+
+function quickSetter(naam) {
+  showSection('setter');
+  setTpl('dm_followup');
+  setTimeout(() => {
+    const el = document.getElementById('var-naam');
+    if(el) { el.value = naam; varValues['naam'] = naam; updatePreview(); }
+  }, 50);
+}
+
+// ─── GASTEN BEHEER ───────────────────────────────────────────────────
+let guests = [];
+
+function addGuest() {
+  const input = document.getElementById('guest-input');
+  const email = input.value.trim();
+  if(!email) return;
+  // basic email check
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { showToast('Ongeldig e-mailadres'); return; }
+  if(guests.includes(email)) { showToast('Al toegevoegd'); input.value=''; return; }
+  guests.push(email);
+  input.value = '';
+  renderGuests();
+}
+
+function removeGuest(email) {
+  guests = guests.filter(g => g !== email);
+  renderGuests();
+}
+
+function renderGuests() {
+  const list = document.getElementById('guests-list');
+  if(!list) return;
+  list.innerHTML = '';
+  guests.forEach(email => {
+    const row = document.createElement('div');
+    row.style.cssText = 'display:flex;align-items:center;gap:6px;background:var(--bg3);border:1px solid var(--border);border-radius:6px;padding:5px 10px;font-size:12px;color:var(--text2)';
+    row.innerHTML = `<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="flex-shrink:0;color:var(--accent2)"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,12 2,6"/></svg><span style="flex:1">${email}</span><button onclick="removeGuest('${email}')" style="background:none;border:none;color:var(--text3);cursor:pointer;font-size:14px;line-height:1;padding:0 2px" title="Verwijderen">✕</button>`;
+    list.appendChild(row);
+  });
+}
+
+function createGoogleMeet() {
+  const naam = document.getElementById('call-naam').value || 'Daily Productions call';
+  const datum = document.getElementById('call-datum').value;
+  const tijd = document.getElementById('call-tijd').value || '10:00';
+  const duur = parseInt(document.getElementById('call-duur').value) || 60;
+  const notitie = document.getElementById('call-notitie').value || '';
+  const reminderOn = document.getElementById('call-reminder').checked;
+  if(!datum) { showToast('Vul een datum in!'); return; }
+  const [y,m,d] = datum.split('-');
+  const [h,min] = tijd.split(':');
+  const start = `${y}${m}${d}T${h}${min}00`;
+  const end = new Date(datum+'T'+tijd);
+  end.setMinutes(end.getMinutes()+duur);
+  const ey=end.getFullYear(), em=String(end.getMonth()+1).padStart(2,'0'), ed=String(end.getDate()).padStart(2,'0');
+  const eh=String(end.getHours()).padStart(2,'0'), emin=String(end.getMinutes()).padStart(2,'0');
+  const endStr = `${ey}${em}${ed}T${eh}${emin}00`;
+  const details = notitie ? encodeURIComponent(notitie) : encodeURIComponent('Google Meet call via Daily Productions');
+  const guestParam = guests.length > 0 ? '&add=' + guests.map(g => encodeURIComponent(g)).join(',') : '';
+  window.open(`https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent('Call - '+naam)}&dates=${start}/${endStr}&details=${details}${guestParam}`, '_blank');
+
+  if(reminderOn) {
+    scheduleReminder(naam, datum, tijd);
+  }
+}
+
+function planEnSetter() {
+  const naam = document.getElementById('call-naam').value;
+  const datum = document.getElementById('call-datum').value;
+  const tijd = document.getElementById('call-tijd').value;
+  createGoogleMeet();
+  showSection('setter');
+  setTpl('confirm_meet');
+  setTimeout(() => {
+    if(naam) { const el = document.getElementById('var-naam'); if(el){ el.value=naam; varValues['naam']=naam; } }
+    if(datum) { const el = document.getElementById('var-datum'); if(el){ el.value=datum; varValues['datum']=datum; } }
+    if(tijd) { const el = document.getElementById('var-tijd'); if(el){ el.value=tijd; varValues['tijd']=tijd; } }
+    updatePreview();
+  }, 80);
+}
+
+// ─── REMINDER SYSTEEM ───────────────────────────────────────────────
+let reminders = JSON.parse(localStorage.getItem('dp_reminders') || '[]');
+
+function saveReminders() {
+  localStorage.setItem('dp_reminders', JSON.stringify(reminders));
+}
+
+function scheduleReminder(naam, datum, tijd) {
+  const callDt = new Date(datum + 'T' + (tijd || '10:00'));
+  // Herinnering 30 min voor de call
+  const reminderDt = new Date(callDt.getTime() - 30 * 60 * 1000);
+  const now = new Date();
+  const delayMs = reminderDt - now;
+
+  const entry = { naam, datum, tijd, created: now.toISOString() };
+  reminders.push(entry);
+  saveReminders();
+
+  if(delayMs > 0) {
+    if(Notification.permission === 'granted') {
+      setTimeout(() => {
+        new Notification('⏰ Call herinnering — Daily Productions', {
+          body: `Call met ${naam} begint over 30 minuten (${tijd})`,
+          icon: ''
+        });
+      }, delayMs);
+      showToast('Herinnering ingesteld ✓');
+    } else if(Notification.permission !== 'denied') {
+      Notification.requestPermission().then(perm => {
+        if(perm === 'granted') {
+          setTimeout(() => {
+            new Notification('⏰ Call herinnering — Daily Productions', {
+              body: `Call met ${naam} begint over 30 minuten (${tijd})`,
+              icon: ''
+            });
+          }, delayMs);
+          showToast('Herinnering ingesteld ✓');
+        } else {
+          showToast('Notificaties geblokkeerd');
+        }
+      });
+    } else {
+      showToast('Notificaties geblokkeerd in browser');
+    }
+  } else {
+    showToast('Herinnering opgeslagen ✓');
+  }
+  renderFollowUpReminders();
+}
+
+function checkFollowUpReminders() {
+  const today = new Date().toISOString().slice(0,10);
+  const tbody = document.getElementById('followup-reminders-body');
+  if(!tbody) return;
+  tbody.innerHTML = '';
+
+  // Combine pipeline follow-ups (hardcoded demo) + scheduled call reminders
+  const pipelineFollowUps = [
+    { naam: 'Tom Janssen (Lidl BE)', datum: new Date().toISOString().slice(0,10), type: 'Follow-up' },
+    { naam: 'Lisa De Smet (Brantano)', datum: '2026-06-03', type: 'Follow-up' },
+    { naam: 'An Wouters (JBC)', datum: '2026-06-06', type: 'Follow-up' },
+  ];
+
+  const allReminders = [
+    ...pipelineFollowUps.map(r => ({...r, source:'pipeline'})),
+    ...reminders.map(r => ({naam: r.naam, datum: r.datum, tijd: r.tijd, type:'Call', source:'call'}))
+  ];
+
+  const upcoming = allReminders.filter(r => r.datum >= today).sort((a,b) => a.datum.localeCompare(b.datum));
+
+  if(upcoming.length === 0) {
+    tbody.innerHTML = '<tr><td colspan="3" style="color:var(--text3);font-size:12px;padding:12px">Geen geplande herinneringen.</td></tr>';
+    return;
+  }
+
+  upcoming.forEach(r => {
+    const isToday = r.datum === today;
+    const displayDate = isToday ? 'Vandaag' : new Date(r.datum+'T12:00:00').toLocaleDateString('nl-NL',{day:'numeric',month:'short'});
+    const tr = document.createElement('tr');
+    tr.innerHTML = `
+      <td style="font-weight:500">${r.naam}</td>
+      <td><span class="pill ${isToday ? 'pill-amber' : 'pill-blue'}" style="font-size:11px">${displayDate}${r.tijd ? ' · '+r.tijd : ''}</span></td>
+      <td><span class="pill pill-gray">${r.type}</span></td>`;
+    tbody.appendChild(tr);
+  });
+}
+
+function renderFollowUpReminders() { checkFollowUpReminders(); }
+
+// ─── INIT REMINDERS ──────────────────────────────────────────────────
+
+// init
+setTpl('confirm_dm');
+renderFollowUpReminders();
+</script>
+</body>
+</html>
